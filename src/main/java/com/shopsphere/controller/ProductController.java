@@ -32,4 +32,14 @@ public class ProductController {
     public Product createProduct(@Valid @RequestBody Product product){
         return productService.createProduct(product);
     }
+
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable UUID id, @RequestBody Product product){
+        return productService.updateProduct(id,product);
+    }
+
+    @DeleteMapping("/{id}")
+    public String removeProduct(@PathVariable UUID id){
+        return productService.removeProduct(id);
+    }
 }

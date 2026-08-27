@@ -27,8 +27,25 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    public Product createProduct(Product product){
+    public Product createProduct(Product product) {
         product.setId(UUID.randomUUID());
         return productRepository.save(product);
+    }
+
+    public Product updateProduct(UUID id, Product product) {
+        Product selectedProduct = findById(id);
+
+        selectedProduct.setName(product.getName());
+        selectedProduct.setYear(product.getYear());
+        selectedProduct.setPrice(product.getPrice());
+        selectedProduct.setModel(product.getModel());
+        return productRepository.save(selectedProduct);
+    }
+
+    public String removeProduct(UUID id){
+        Product selectedProduct = findById(id);
+        String productName = selectedProduct.getName();
+        productRepository.delete(selectedProduct);
+        return "Your product "+productName+" has been successfully deleted";
     }
 }
